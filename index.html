@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安誠セキュリティ株式会社 | ANSEI SECURITY</title>
+<meta name="description" content="安誠セキュリティ株式会社は、脆弱性診断・ペネトレーションテスト・セキュリティ監視・インシデント対応を提供する独立系セキュリティ専業企業です。24時間365日の緊急対応窓口を開設しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2545;
+    --navy-2:#13375f;
+    --blue:#0a66b8;
+    --blue-dark:#08518f;
+    --blue-pale:#eef4fb;
+    --red:#c8102e;
+    --red-dark:#a30d26;
+    --ink:#1b2029;
+    --body:#39414e;
+    --mute:#6b7585;
+    --line:#dde3ea;
+    --line-2:#eef1f5;
+    --bg:#ffffff;
+    --bg-alt:#f5f7fa;
+    --jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    --en:"Helvetica Neue",Arial,"Noto Sans JP",sans-serif;
+    --max:1200px;
+    --rail:52px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:150px}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:var(--jp);font-size:15px;font-weight:400;line-height:1.9;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--blue);color:#fff}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  h1,h2,h3,h4{font-family:var(--jp);color:var(--ink);line-height:1.55;margin:0;font-weight:700}
+
+  /* ===== bilingual section heading ===== */
+  .sec-h{margin-bottom:38px}
+  .sec-h .en{
+    display:block;font-family:var(--en);font-size:12px;font-weight:700;
+    letter-spacing:.18em;color:var(--blue);margin-bottom:9px;
+  }
+  .sec-h h2{font-size:clamp(23px,2.6vw,31px);letter-spacing:.02em}
+  .sec-h p{margin:14px 0 0;max-width:720px;font-size:14.5px;color:var(--mute)}
+  .sec-h.row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+
+  .more{
+    display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;
+    color:var(--blue);white-space:nowrap;
+  }
+  .more::after{
+    content:"";width:17px;height:17px;border-radius:50%;background:var(--blue);
+    position:relative;flex:0 0 auto;
+    background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);
+    background-size:6px 1px,1px 6px;background-position:center,center;
+    background-repeat:no-repeat;transition:transform .25s;
+  }
+  .more:hover::after{transform:translateX(3px)}
+  .more.arrow::after{
+    background-image:none;
+    clip-path:polygon(28% 16%,72% 50%,28% 84%,22% 76%,58% 50%,22% 24%);
+  }
+
+  .pad{padding:92px 0}
+  .alt{background:var(--bg-alt)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--jp);font-size:14px;font-weight:500;line-height:1.4;
+    padding:14px 26px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    cursor:pointer;border-radius:2px;transition:background .25s,color .25s,border-color .25s;
+  }
+  .btn:hover{background:var(--bg-alt)}
+  .btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+  .btn-red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+  .btn-lg{padding:17px 36px;font-size:15px}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== demo notice ===== */
+  #demo{
+    background:#2b3240;color:#dfe3ea;font-size:12px;line-height:1.7;
+    padding:8px 44px 8px 20px;position:relative;text-align:center;letter-spacing:.01em;
+  }
+  #demo b{color:#fff;font-weight:500}
+  #demo button{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    background:none;border:0;color:#9aa3b2;font-size:17px;cursor:pointer;
+    width:30px;height:30px;line-height:1;
+  }
+  #demo button:hover{color:#fff}
+
+  /* ===== utility bar ===== */
+  .util{border-bottom:1px solid var(--line-2);background:#fff;font-size:12px}
+  .util .wrap{display:flex;align-items:center;gap:22px;height:38px}
+  .util .tagline{color:var(--mute);margin-right:auto;letter-spacing:.02em}
+  .util a{color:var(--body);transition:color .2s}
+  .util a:hover{color:var(--blue)}
+  .util .lang{display:flex;gap:7px;align-items:center;color:var(--mute)}
+  .util .lang b{color:var(--ink);font-weight:500}
+  .util .sep{width:1px;height:13px;background:var(--line)}
+
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:80;background:#fff;box-shadow:0 1px 0 var(--line)}
+  header.shadow{box-shadow:0 2px 14px rgba(11,37,69,.09)}
+  .bar{max-width:var(--max);margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:30px;height:74px}
+  .logo{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .logo .mark{
+    width:40px;height:40px;background:var(--navy);color:#fff;flex:0 0 auto;
+    display:grid;place-items:center;font-size:20px;font-weight:700;border-radius:2px;
+    position:relative;overflow:hidden;
+  }
+  .logo .mark::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--red);
+  }
+  .logo .tx b{display:block;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.04em;line-height:1.3}
+  .logo .tx span{display:block;font-family:var(--en);font-size:9.5px;letter-spacing:.22em;color:var(--mute);font-weight:700}
+
+  .gnav{margin-left:auto;display:flex;align-items:center;height:100%}
+  .gnav > li{height:100%;display:flex;align-items:center}
+  .gnav > li > a{
+    padding:0 15px;height:100%;display:flex;align-items:center;
+    font-size:14px;font-weight:500;color:var(--ink);position:relative;transition:color .2s;
+  }
+  .gnav > li > a::after{
+    content:"";position:absolute;left:15px;right:15px;bottom:0;height:3px;
+    background:var(--blue);transform:scaleX(0);transition:transform .25s;
+  }
+  .gnav > li > a:hover{color:var(--blue)}
+  .gnav > li > a:hover::after{transform:scaleX(1)}
+
+  .hd-cta{display:flex;gap:9px;flex:0 0 auto;margin-left:6px}
+  .hd-cta a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:9px 17px;font-size:13px;font-weight:500;border-radius:2px;line-height:1.35;
+    transition:background .25s;
+  }
+  .hd-cta .em{background:var(--red);color:#fff}
+  .hd-cta .em:hover{background:var(--red-dark)}
+  .hd-cta .em small{font-size:9.5px;opacity:.9;font-weight:400}
+  .hd-cta .ci{background:var(--navy);color:#fff}
+  .hd-cta .ci:hover{background:var(--navy-2)}
+
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);cursor:pointer;width:46px;height:46px;border-radius:2px;padding:0}
+  .burger i{display:block;width:20px;height:1.5px;background:var(--ink);margin:4.5px auto;transition:.3s}
+  .burger.x i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.x i:nth-child(2){opacity:0}
+  .burger.x i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ===== hero ===== */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(760px 420px at 82% 18%,rgba(10,102,184,.5),transparent 68%),
+      radial-gradient(620px 420px at 10% 92%,rgba(200,16,46,.18),transparent 70%),
+      linear-gradient(130deg,#0b2545 0%,#10304f 55%,#133a61 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:72px 72px;
+    mask-image:linear-gradient(100deg,transparent 28%,#000 100%);
+    -webkit-mask-image:linear-gradient(100deg,transparent 28%,#000 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;padding-top:84px;padding-bottom:84px}
+  .hero .kicker{
+    display:inline-block;font-size:12px;font-weight:500;letter-spacing:.14em;
+    border:1px solid rgba(255,255,255,.4);padding:6px 15px;margin-bottom:26px;border-radius:2px;
+  }
+  .hero h1{
+    color:#fff;font-size:clamp(28px,4.4vw,52px);font-weight:700;
+    line-height:1.42;letter-spacing:.01em;margin:0 0 24px;
+  }
+  .hero h1 .u{
+    background:linear-gradient(transparent 62%,rgba(200,16,46,.75) 62%);
+    padding-bottom:2px;
+  }
+  .hero p.lead{max-width:650px;font-size:15.5px;line-height:2.05;color:#c9d6e6;margin:0 0 34px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px}
+  .hero .btn{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
+  .hero .btn:hover{background:rgba(255,255,255,.12)}
+  .hero .btn-blue{background:#fff;border-color:#fff;color:var(--navy)}
+  .hero .btn-blue:hover{background:#dbe7f5;border-color:#dbe7f5;color:var(--navy)}
+
+  .hero-facts{
+    position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);
+    display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--max);margin:0 auto;
+  }
+  .hero-facts div{padding:22px 28px;border-right:1px solid rgba(255,255,255,.16)}
+  .hero-facts div:first-child{padding-left:28px}
+  .hero-facts div:last-child{border-right:0}
+  .hero-facts dt{font-size:11.5px;color:#9fb3cc;letter-spacing:.08em;margin-bottom:4px}
+  .hero-facts dd{margin:0;font-family:var(--en);font-size:25px;font-weight:700;color:#fff;line-height:1.2}
+  .hero-facts dd small{font-family:var(--jp);font-size:13px;font-weight:500;color:#c9d6e6;margin-left:3px}
+
+  /* ===== emergency ===== */
+  .emg{background:#fff;border-bottom:1px solid var(--line)}
+  .emg .inner{
+    display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;
+    padding:26px 0;
+  }
+  .emg .ttl{display:flex;align-items:center;gap:16px}
+  .emg .badge{
+    background:var(--red);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+    padding:6px 12px;border-radius:2px;flex:0 0 auto;
+  }
+  .emg h3{font-size:18px;margin:0 0 3px}
+  .emg .ttl p{margin:0;font-size:13px;color:var(--mute)}
+  .emg .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .emg .tel{text-align:right}
+  .emg .tel span{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.06em}
+  .emg .tel b{
+    font-family:var(--en);font-size:30px;font-weight:700;color:var(--red);
+    letter-spacing:.01em;line-height:1.25;display:block;
+  }
+
+  /* ===== services ===== */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc .card{
+    background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);
+    padding:30px 26px 26px;transition:box-shadow .3s,transform .3s;position:relative;
+  }
+  .svc .card:hover{box-shadow:0 8px 26px rgba(11,37,69,.11);transform:translateY(-3px)}
+  .svc .cat{
+    display:inline-block;font-size:11px;font-weight:500;color:var(--blue);
+    background:var(--blue-pale);padding:4px 10px;border-radius:2px;margin-bottom:15px;
+  }
+  .svc h3{font-size:18px;margin-bottom:5px}
+  .svc .en-s{display:block;font-family:var(--en);font-size:11.5px;letter-spacing:.09em;color:var(--mute);margin-bottom:14px}
+  .svc p{font-size:14px;color:var(--body);margin:0 0 17px}
+  .svc ul{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:17px}
+  .svc ul li{font-size:13px;color:var(--mute);padding-left:16px;position:relative;line-height:1.85}
+  .svc ul li::before{
+    content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;
+    border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);
+    transform:rotate(-45deg);
+  }
+
+  /* ===== approach ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+  .steps .st{background:#fff;border:1px solid var(--line);padding:30px 26px;position:relative}
+  .steps .st .n{
+    font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);
+    display:block;margin-bottom:16px;
+  }
+  .steps .st .kj{
+    width:52px;height:52px;background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-size:24px;font-weight:700;border-radius:2px;margin-bottom:17px;
+  }
+  .steps .st h3{font-size:17px;margin-bottom:9px}
+  .steps .st p{font-size:13.5px;color:var(--mute);margin:0}
+
+  /* ===== organization ===== */
+  .orgs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .orgs .o{background:#fff;padding:28px 24px;transition:background .25s}
+  .orgs .o:hover{background:var(--blue-pale)}
+  .orgs .o .code{
+    font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.14em;
+    color:#fff;background:var(--blue);display:inline-block;padding:3px 9px;border-radius:2px;margin-bottom:14px;
+  }
+  .orgs .o h3{font-size:16px;margin-bottom:9px}
+  .orgs .o p{font-size:13px;color:var(--mute);margin:0}
+
+  /* ===== cases ===== */
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cases .cs{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;transition:box-shadow .3s}
+  .cases .cs:hover{box-shadow:0 8px 26px rgba(11,37,69,.11)}
+  .cases .vis{
+    height:112px;background:linear-gradient(120deg,var(--navy) 0%,#1b4a78 100%);
+    color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .cases .vis .ind{font-size:14px;font-weight:500;letter-spacing:.03em}
+  .cases .vis .sz{font-family:var(--en);font-size:11px;letter-spacing:.1em;color:#a9c0da}
+  .cases .bd{padding:22px 20px;flex:1;display:flex;flex-direction:column}
+  .cases .bd h3{font-size:15.5px;line-height:1.7;margin-bottom:11px}
+  .cases .bd p{font-size:13px;color:var(--mute);margin:0 0 16px}
+  .cases .kpi{margin-top:auto;border-top:1px solid var(--line-2);padding-top:13px;display:flex;align-items:baseline;gap:9px}
+  .cases .kpi b{font-family:var(--en);font-size:26px;font-weight:700;color:var(--blue);line-height:1}
+  .cases .kpi span{font-size:12px;color:var(--mute)}
+
+  .logos{margin-top:34px;border:1px solid var(--line);background:#fff;padding:26px 24px}
+  .logos .hd{font-size:13px;color:var(--mute);margin-bottom:17px}
+  .logos .row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .logos .row span{
+    border:1px solid var(--line-2);background:var(--bg-alt);color:var(--mute);
+    font-size:11.5px;text-align:center;padding:15px 8px;line-height:1.6;border-radius:2px;
+  }
+  .note{font-size:11.5px;color:var(--mute);margin:13px 0 0}
+
+  /* ===== news + seminar ===== */
+  .nsp{display:grid;grid-template-columns:1.25fr .95fr;gap:52px}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:6px;flex-wrap:wrap}
+  .tabs button{
+    background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
+    font-family:var(--jp);font-size:13.5px;font-weight:500;color:var(--mute);
+    padding:10px 14px;transition:color .2s,border-color .2s;
+  }
+  .tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+  .nlist li{border-bottom:1px solid var(--line-2)}
+  .nlist a{display:grid;grid-template-columns:96px 108px 1fr;gap:16px;align-items:start;padding:17px 4px;transition:background .2s}
+  .nlist a:hover{background:var(--bg-alt)}
+  .nlist a:hover .ti{color:var(--blue)}
+  .nlist .dt{font-family:var(--en);font-size:13px;color:var(--mute);letter-spacing:.04em;padding-top:1px}
+  .nlist .tag{
+    font-size:11px;font-weight:500;text-align:center;padding:3px 6px;border-radius:2px;
+    border:1px solid var(--line);color:var(--mute);line-height:1.6;
+  }
+  .nlist .tag.press{border-color:#b9cfe6;color:var(--blue);background:var(--blue-pale)}
+  .nlist .tag.vuln{border-color:#eec3ca;color:var(--red);background:#fdf2f4}
+  .nlist .tag.semi{border-color:#c5dfd0;color:#1d7a4c;background:#f0f8f3}
+  .nlist .ti{font-size:14px;color:var(--ink);line-height:1.8;transition:color .2s}
+
+  .smlist{display:grid;gap:15px}
+  .smlist .sm{border:1px solid var(--line);background:#fff;padding:19px 20px;transition:box-shadow .3s}
+  .smlist .sm:hover{box-shadow:0 6px 20px rgba(11,37,69,.1)}
+  .smlist .mt{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .smlist .st-b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:2px;background:#1d7a4c;color:#fff}
+  .smlist .st-b.full{background:var(--mute)}
+  .smlist .fm{font-size:11.5px;color:var(--mute);border:1px solid var(--line);padding:2px 8px;border-radius:2px}
+  .smlist h4{font-size:14.5px;line-height:1.75;margin-bottom:9px}
+  .smlist .dd{font-size:12.5px;color:var(--mute);font-family:var(--jp)}
+
+  /* ===== downloads ===== */
+  .dls{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .dls .dl{border:1px solid var(--line);background:#fff;display:flex;gap:18px;padding:20px;transition:box-shadow .3s}
+  .dls .dl:hover{box-shadow:0 8px 24px rgba(11,37,69,.1)}
+  .dls .cv{
+    width:74px;height:98px;flex:0 0 auto;border-radius:2px;
+    background:linear-gradient(150deg,#13375f,#0a66b8);color:#fff;
+    font-size:10px;line-height:1.5;padding:11px 9px;letter-spacing:.02em;
+    display:flex;align-items:flex-end;
+  }
+  .dls .mi{flex:1;min-width:0;display:flex;flex-direction:column}
+  .dls .mi .fm{font-size:11px;color:var(--mute);margin-bottom:7px}
+  .dls .mi h4{font-size:14px;line-height:1.7;margin-bottom:8px}
+  .dls .mi .d{font-family:var(--en);font-size:11.5px;color:var(--mute);margin-top:auto}
+
+  /* ===== company ===== */
+  .cmp{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:start}
+  table.pf{width:100%;border-collapse:collapse;font-size:14px}
+  table.pf th,table.pf td{border-bottom:1px solid var(--line);padding:15px 18px;text-align:left;vertical-align:top;line-height:1.85}
+  table.pf tr:first-child th,table.pf tr:first-child td{border-top:1px solid var(--line)}
+  table.pf th{width:152px;background:var(--bg-alt);color:var(--ink);font-weight:500;font-size:13.5px}
+  .certs{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .certs span{
+    font-size:11.5px;color:var(--navy);border:1px solid #c6d6e7;background:var(--blue-pale);
+    padding:6px 12px;border-radius:2px;
+  }
+
+  /* ===== contact ===== */
+  .ct{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .ct-info .box{border:1px solid var(--line);background:#fff;padding:24px;margin-bottom:15px}
+  .ct-info .box h4{font-size:15px;margin-bottom:8px}
+  .ct-info .box p{font-size:13px;color:var(--mute);margin:0 0 14px}
+  .ct-info .box .tel{font-family:var(--en);font-size:26px;font-weight:700;color:var(--navy);line-height:1.3}
+  .ct-info .box small{display:block;font-family:var(--jp);font-size:11.5px;color:var(--mute)}
+  .ct-info .box.red{border-color:#e9bcc4;background:#fdf4f6}
+  .ct-info .box.red .tel{color:var(--red)}
+
+  form{background:#fff;border:1px solid var(--line);padding:30px 28px;display:grid;gap:19px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+  label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:7px}
+  label .rq{color:var(--red);font-size:11px;margin-left:5px;font-weight:400}
+  input,textarea,select{
+    width:100%;background:#fff;border:1px solid var(--line);border-radius:2px;
+    color:var(--ink);font-family:var(--jp);font-size:14px;padding:11px 13px;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  input::placeholder,textarea::placeholder{color:#a8b0bd}
+  input:focus,textarea:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,102,184,.12)}
+  textarea{resize:vertical;min-height:112px;line-height:1.85}
+  .cons{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--body);line-height:1.8;background:var(--bg-alt);padding:15px 16px;border-radius:2px}
+  .cons input{width:17px;height:17px;flex:0 0 auto;margin-top:4px;accent-color:var(--blue)}
+  .cons a{color:var(--blue);text-decoration:underline}
+  .fnote{font-size:13px;margin:0;min-height:20px;line-height:1.7}
+
+  /* ===== mailmag ===== */
+  .mm{background:var(--navy);color:#fff}
+  .mm .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 28px;flex-wrap:wrap}
+  .mm .en{font-family:var(--en);font-size:11.5px;font-weight:700;letter-spacing:.18em;color:#8fb3d8;display:block;margin-bottom:6px}
+  .mm h3{color:#fff;font-size:21px;margin-bottom:6px}
+  .mm p{margin:0;font-size:13.5px;color:#bccde0}
+  .mm .btn{background:#fff;border-color:#fff;color:var(--navy)}
+  .mm .btn:hover{background:#dbe7f5;border-color:#dbe7f5}
+
+  /* ===== footer ===== */
+  footer{background:#f2f5f8;border-top:1px solid var(--line);font-size:13px;color:var(--body)}
+  .fmain{display:grid;grid-template-columns:1.05fr 2.95fr;gap:44px;padding:52px 0 40px}
+  .fbrand .logo{margin-bottom:17px}
+  .fbrand address{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.95}
+  .fsns{display:flex;gap:9px;margin-top:17px}
+  .fsns a{
+    width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:2px;
+    display:grid;place-items:center;font-family:var(--en);font-size:12px;font-weight:700;color:var(--mute);transition:.2s;
+  }
+  .fsns a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .fcols h4{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:13px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .fcols li{margin-bottom:9px}
+  .fcols a{font-size:12.5px;color:var(--body);transition:color .2s}
+  .fcols a:hover{color:var(--blue);text-decoration:underline}
+  .fmarks{display:flex;gap:10px;flex-wrap:wrap;padding:0 0 26px}
+  .fmarks span{
+    border:1px solid var(--line);background:#fff;font-size:11px;color:var(--mute);
+    padding:9px 13px;border-radius:2px;line-height:1.5;
+  }
+  .flegal{border-top:1px solid var(--line);padding:20px 0;display:flex;gap:7px 20px;flex-wrap:wrap}
+  .flegal a{font-size:11.5px;color:var(--mute)}
+  .flegal a:hover{color:var(--blue);text-decoration:underline}
+  .fcopy{border-top:1px solid var(--line);padding:17px 0 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}
+  .fcopy .en{font-family:var(--en);letter-spacing:.04em}
+
+  /* ===== sticky side rail ===== */
+  .rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;display:grid;gap:3px}
+  .rail a{
+    width:var(--rail);padding:17px 0;writing-mode:vertical-rl;
+    font-size:12.5px;font-weight:500;letter-spacing:.14em;text-align:center;
+    display:flex;align-items:center;justify-content:center;transition:filter .2s;
+    border-radius:2px 0 0 2px;
+  }
+  .rail a:hover{filter:brightness(1.14)}
+  .rail .r1{background:var(--red);color:#fff}
+  .rail .r2{background:var(--navy);color:#fff}
+  .rail .r3{background:var(--blue);color:#fff}
+
+  /* ===== mobile fixed bar ===== */
+  .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:75;grid-template-columns:1fr 1fr;box-shadow:0 -2px 12px rgba(11,37,69,.16)}
+  .mbar a{padding:14px 6px;text-align:center;font-size:13px;font-weight:500;color:#fff}
+  .mbar .m1{background:var(--red)}
+  .mbar .m2{background:var(--navy)}
+
+  .totop{
+    position:fixed;right:14px;bottom:88px;z-index:70;width:44px;height:44px;
+    background:#fff;border:1px solid var(--line);border-radius:2px;display:grid;place-items:center;
+    opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 3px 10px rgba(11,37,69,.12);
+  }
+  .totop.on{opacity:1;pointer-events:auto}
+  .totop i{display:block;width:9px;height:9px;border-top:1.6px solid var(--navy);border-right:1.6px solid var(--navy);transform:rotate(-45deg);margin-bottom:3px}
+
+  /* ===== responsive ===== */
+  @media (max-width:1180px){
+    .orgs{grid-template-columns:repeat(2,1fr)}
+    .logos .row{grid-template-columns:repeat(3,1fr)}
+    .rail{display:none}
+  }
+  @media (max-width:1000px){
+    .svc,.steps,.cases,.dls{grid-template-columns:1fr 1fr}
+    .nsp,.cmp,.ct{grid-template-columns:1fr;gap:44px}
+    .hero-facts{grid-template-columns:1fr 1fr}
+    .hero-facts div:nth-child(2){border-right:0}
+    .hero-facts div:nth-child(1),.hero-facts div:nth-child(2){border-bottom:1px solid rgba(255,255,255,.16)}
+    .fmain{grid-template-columns:1fr;gap:34px}
+    .fcols{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .util{display:none}
+    html{scroll-padding-top:86px}
+    .burger{display:block}
+    .hd-cta{display:none}
+    .bar{height:68px;gap:14px}
+    .gnav{
+      position:fixed;left:0;right:0;top:68px;bottom:0;overflow-y:auto;
+      display:block;background:#fff;border-top:1px solid var(--line);
+      transform:translateX(100%);transition:transform .32s ease;padding:8px 22px 120px;
+    }
+    .gnav.open{transform:none}
+    .gnav > li{display:block;height:auto}
+    .gnav > li > a{padding:17px 2px;border-bottom:1px solid var(--line-2);font-size:15px;height:auto}
+    .gnav > li > a::after{display:none}
+    .gnav .m-only{display:block}
+    .mbar{display:grid}
+    body{padding-bottom:52px}
+    .emg .inner{grid-template-columns:1fr;gap:20px}
+    .emg .acts{justify-content:flex-start}
+    .emg .tel{text-align:left}
+    .pad{padding:62px 0}
+    .nlist a{grid-template-columns:82px 1fr;gap:6px 13px}
+    .nlist .tag{grid-row:1;grid-column:2;justify-self:start;padding:2px 8px}
+    .nlist .ti{grid-column:1 / -1}
+    .totop{bottom:66px}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 18px}
+    .bar{padding:0 18px}
+    .svc,.steps,.cases,.dls,.orgs,.f2{grid-template-columns:1fr}
+    .logos .row{grid-template-columns:repeat(2,1fr)}
+    .hero-facts{grid-template-columns:1fr}
+    .hero-facts div{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
+    .fcols{grid-template-columns:1fr}
+    form{padding:22px 18px}
+    .mm .wrap{padding:28px 18px}
+  }
+  .m-only{display:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div id="demo">
+  本サイトは架空の企業<b>「安誠セキュリティ株式会社」</b>を題材とした UI デザインのデモです。実在の企業・サービスではなく、記載の連絡先・実績はすべて架空のものです。
+  <button type="button" aria-label="この通知を閉じる">&times;</button>
+</div>
+
+<div class="util">
+  <div class="wrap">
+    <span class="tagline">セキュリティ専業 ─ 診断・監視・インシデント対応のワンストップ支援</span>
+    <a href="#news">お知らせ</a>
+    <span class="sep"></span>
+    <a href="#download">お役立ち資料</a>
+    <span class="sep"></span>
+    <a href="#mailmag">メールマガジン登録</a>
+    <span class="sep"></span>
+    <a href="#recruit">採用情報</a>
+    <span class="sep"></span>
+    <span class="lang"><b>JA</b> / <a href="#top">EN</a></span>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="bar">
+    <a class="logo" href="#top">
+      <span class="mark">安</span>
+      <span class="tx">
+        <b>安誠セキュリティ</b>
+        <span>ANSEI SECURITY</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><i></i><i></i><i></i></button>
+    <ul class="gnav" id="gnav">
+      <li><a href="#service">サービス</a></li>
+      <li><a href="#case">導入事例</a></li>
+      <li><a href="#seminar">セミナー</a></li>
+      <li><a href="#download">お役立ち資料</a></li>
+      <li><a href="#news">ニュース</a></li>
+      <li><a href="#company">会社情報</a></li>
+      <li><a href="#recruit">採用情報</a></li>
+      <li class="m-only"><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <div class="hd-cta">
+      <a class="em" href="#emergency">緊急窓口<small>24時間365日</small></a>
+      <a class="ci" href="#contact">お問い合わせ</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">INFORMATION SECURITY CONSULTING</span>
+    <h1>攻撃者の視点で検証し、<br><span class="u">事業を止めない</span>備えをつくる。</h1>
+    <p class="lead">
+      安誠セキュリティは、脆弱性診断・ペネトレーションテストからセキュリティ監視、
+      インシデント対応までを一貫して提供する独立系のセキュリティ専業企業です。
+      報告書を納めて終わりにせず、お客様の組織に判断できる人材と回り続ける手順を残します。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-blue btn-lg" href="#contact">無料相談・お見積り</a>
+      <a class="btn btn-lg" href="#download">資料をダウンロード</a>
+    </div>
+  </div>
+  <dl class="hero-facts">
+    <div><dt>創業</dt><dd>2014<small>年</small></dd></div>
+    <div><dt>累計診断実績</dt><dd>2,480<small>件</small></dd></div>
+    <div><dt>監視・緊急対応</dt><dd>24<small>時間365日</small></dd></div>
+    <div><dt>セキュリティ技術者</dt><dd>47<small>名</small></dd></div>
+  </dl>
+</section>
+
+<section class="emg" id="emergency">
+  <div class="wrap">
+    <div class="inner">
+      <div class="ttl">
+        <span class="badge">緊急</span>
+        <div>
+          <h3>セキュリティ事故が発生したら</h3>
+          <p>ランサムウェア感染・不正アクセス・情報漏えいのご相談は、ご契約の有無を問わず承ります。予約は不要です。</p>
+        </div>
+      </div>
+      <div class="acts">
+        <div class="tel">
+          <span>緊急対応窓口（24時間365日）</span>
+          <b>0120-000-000</b>
+        </div>
+        <a class="btn btn-red" href="#contact">メールで相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="service">
+  <div class="wrap">
+    <div class="sec-h row reveal">
+      <div>
+        <span class="en">SERVICE</span>
+        <h2>サービス</h2>
+        <p>調査・診断から監視・運用、インシデント対応、人材育成までをワンストップで支援します。全案件を国内の自社技術者が担当し、オフショアへの再委託は行いません。</p>
+      </div>
+      <a class="more arrow" href="#service">サービス一覧を見る</a>
+    </div>
+
+    <div class="svc">
+      <article class="card reveal">
+        <span class="cat">調査・診断</span>
+        <h3>脆弱性診断</h3>
+        <span class="en-s">Vulnerability Assessment</span>
+        <p>自動スキャンでは検出できない認可不備やロジックの欠陥まで、技術者が手動で検証します。</p>
+        <ul>
+          <li>Webアプリケーション／API 診断</li>
+          <li>スマートフォンアプリ診断</li>
+          <li>クラウド構成診断（AWS・Azure・GCP）</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="cat">調査・診断</span>
+        <h3>ペネトレーションテスト</h3>
+        <span class="en-s">Penetration Test</span>
+        <p>「侵入できるか」ではなく「どこまで到達されるか」を、想定シナリオに沿って実証します。</p>
+        <ul>
+          <li>外部／内部ネットワーク侵入試験</li>
+          <li>Active Directory 権限昇格検証</li>
+          <li>重要資産への到達経路の可視化</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="cat">調査・診断</span>
+        <h3>レッドチーム演習</h3>
+        <span class="en-s">Red Team Operations</span>
+        <p>検知・対応体制そのものを試す長期演習。演習後はパープルチーム形式で改善点を共有します。</p>
+        <ul>
+          <li>MITRE ATT&amp;CK に基づく攻撃シナリオ</li>
+          <li>検知ルール・SOC運用の改善提案</li>
+          <li>経営層向け報告会の実施</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="cat">監視・運用</span>
+        <h3>セキュリティ監視（SOC）</h3>
+        <span class="en-s">Managed Detection &amp; Response</span>
+        <p>自社SOC「ANSEI-SOC」から24時間365日の監視を提供し、検知後の封じ込めまで支援します。</p>
+        <ul>
+          <li>EDR／SIEM 運用代行</li>
+          <li>アラート一次解析・エスカレーション</li>
+          <li>月次レポートと改善提案</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="cat">事故対応</span>
+        <h3>インシデント対応</h3>
+        <span class="en-s">Incident Response</span>
+        <p>初動対応からデジタルフォレンジック、復旧計画、対外報告の支援まで一貫して対応します。</p>
+        <ul>
+          <li>緊急駆けつけ・遠隔初動対応</li>
+          <li>フォレンジック調査・原因究明</li>
+          <li>監督官庁・取引先への報告支援</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="cat">教育・ガバナンス</span>
+        <h3>教育・ISMS構築支援</h3>
+        <span class="en-s">Training &amp; Governance</span>
+        <p>規程整備から訓練の実施まで、組織として回り続ける体制づくりを支援します。</p>
+        <ul>
+          <li>ISMS（ISO/IEC 27001）構築支援</li>
+          <li>標的型攻撃メール訓練</li>
+          <li>セキュアコーディング研修</li>
+        </ul>
+        <a class="more arrow" href="#service">詳しく見る</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="approach">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="en">OUR APPROACH</span>
+      <h2>診る、守る、鍛える</h2>
+      <p>セキュリティは一度の工事ではなく、組織の習慣です。三つの段階を往復しながら、外部依存を少しずつ減らしていきます。</p>
+    </div>
+    <div class="steps">
+      <div class="st reveal">
+        <span class="n">STEP 01</span>
+        <div class="kj">診</div>
+        <h3>現状を測る</h3>
+        <p>資産の棚卸しと脅威モデリングから着手し、事業インパクトの大きい経路に絞って検証します。優先順位のない指摘一覧は、現場を動かしません。</p>
+      </div>
+      <div class="st reveal">
+        <span class="n">STEP 02</span>
+        <div class="kj">守</div>
+        <h3>是正を設計する</h3>
+        <p>修正方針を開発・運用チームと共同で策定し、必要工数と残存リスクを明示します。対応後は再検証を行い、是正が効いていることを証跡として残します。</p>
+      </div>
+      <div class="st reveal">
+        <span class="n">STEP 03</span>
+        <div class="kj">鍛</div>
+        <h3>対応力を育てる</h3>
+        <p>演習と振り返りを通じて検知ルール、エスカレーション基準、社内判断フローを更新。自社で判断し動ける体制へ移行します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="org">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="en">ORGANIZATION</span>
+      <h2>組織・研究機関</h2>
+      <p>専門領域ごとに独立した組織を社内に置き、現場で得た知見を研究と教育に還流させています。</p>
+    </div>
+    <div class="orgs reveal">
+      <div class="o">
+        <span class="code">ANSEI-SOC</span>
+        <h3>セキュリティ監視センター</h3>
+        <p>横浜・福岡の2拠点体制で、24時間365日の監視と一次解析を担います。</p>
+      </div>
+      <div class="o">
+        <span class="code">ANSEI-CERT</span>
+        <h3>インシデント対応センター</h3>
+        <p>緊急対応の専任チーム。平均15分で初動の方針をご案内します。</p>
+      </div>
+      <div class="o">
+        <span class="code">LAB</span>
+        <h3>安誠セキュリティラボ</h3>
+        <p>脆弱性研究とマルウェア解析を行い、技術レポートを公開しています。</p>
+      </div>
+      <div class="o">
+        <span class="code">ACADEMY</span>
+        <h3>安誠セキュリティアカデミー</h3>
+        <p>技術者・開発者・経営層それぞれに向けた研修プログラムを設計・提供します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="case">
+  <div class="wrap">
+    <div class="sec-h row reveal">
+      <div>
+        <span class="en">CASE STUDY</span>
+        <h2>導入事例</h2>
+        <p>守秘義務の範囲内で、支援内容の一部をご紹介します。</p>
+      </div>
+      <a class="more arrow" href="#case">導入事例一覧を見る</a>
+    </div>
+
+    <div class="cases">
+      <article class="cs reveal">
+        <div class="vis">
+          <span class="ind">大手精密機器メーカー</span>
+          <span class="sz">MANUFACTURING / 連結 12,000名</span>
+        </div>
+        <div class="bd">
+          <h3>国内5工場のOTネットワーク分離とランサムウェア耐性評価</h3>
+          <p>生産を止めない受動的な観測から着手し、IT/OT境界の再設計とバックアップ復旧演習までを9か月で実施しました。</p>
+          <div class="kpi"><b>-72%</b><span>侵入経路の削減</span></div>
+        </div>
+      </article>
+
+      <article class="cs reveal">
+        <div class="vis">
+          <span class="ind">金融系SaaS事業者</span>
+          <span class="sz">FINTECH / 従業員 240名</span>
+        </div>
+        <div class="bd">
+          <h3>決済APIの診断と開発プロセスへのセキュリティ組み込み</h3>
+          <p>リリース前診断をCIパイプラインへ統合し、重大度 High 以上の指摘をリリース判定基準に組み込む運用へ移行しました。</p>
+          <div class="kpi"><b>5日</b><span>平均修正リードタイム</span></div>
+        </div>
+      </article>
+
+      <article class="cs reveal">
+        <div class="vis">
+          <span class="ind">公共インフラ事業者</span>
+          <span class="sz">PUBLIC INFRASTRUCTURE</span>
+        </div>
+        <div class="bd">
+          <h3>不正アクセス発生時の初動対応とCSIRT体制の再構築</h3>
+          <p>検知から4時間以内に封じ込めを完了。恒久対策としてSOC連携手順と対外公表基準を整備し、年次演習を定着させました。</p>
+          <div class="kpi"><b>4時間</b><span>封じ込め完了まで</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="logos reveal">
+      <div class="hd">導入実績（業種別・一部抜粋）</div>
+      <div class="row">
+        <span>精密機器<br>メーカー</span>
+        <span>地方銀行</span>
+        <span>生命保険</span>
+        <span>電力・ガス</span>
+        <span>鉄道</span>
+        <span>自動車部品</span>
+        <span>総合病院</span>
+        <span>官公庁・<br>自治体</span>
+        <span>通信キャリア</span>
+        <span>小売・EC</span>
+        <span>SaaS事業者</span>
+        <span>物流</span>
+      </div>
+      <p class="note">※ 守秘義務により業種名のみ記載しています。順不同・一部抜粋です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="news">
+  <div class="wrap nsp">
+    <div class="reveal">
+      <div class="sec-h row" style="margin-bottom:18px">
+        <div>
+          <span class="en">NEWS</span>
+          <h2>ニュース・お知らせ</h2>
+        </div>
+        <a class="more arrow" href="#news">一覧を見る</a>
+      </div>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="on" data-f="all" role="tab" aria-selected="true">すべて</button>
+        <button data-f="press" role="tab" aria-selected="false">プレスリリース</button>
+        <button data-f="vuln" role="tab" aria-selected="false">脆弱性情報</button>
+        <button data-f="semi" role="tab" aria-selected="false">セミナー</button>
+      </div>
+      <ul class="nlist" id="nlist">
+        <li data-c="vuln"><a href="#news">
+          <span class="dt">2026.12.04</span>
+          <span class="tag vuln">脆弱性情報</span>
+          <span class="ti">国内で観測された VPN 装置を狙った攻撃キャンペーンに関する注意喚起（第2報）</span>
+        </a></li>
+        <li data-c="press"><a href="#news">
+          <span class="dt">2026.12.01</span>
+          <span class="tag press">プレスリリース</span>
+          <span class="ti">ANSEI-SOC 福岡センターを開設し、監視体制を2拠点へ拡張しました</span>
+        </a></li>
+        <li data-c="semi"><a href="#news">
+          <span class="dt">2026.11.27</span>
+          <span class="tag semi">セミナー</span>
+          <span class="ti">【12/16 開催・オンライン】OTセキュリティ入門 ─ 工場を止めずに守るための第一歩</span>
+        </a></li>
+        <li data-c="press"><a href="#news">
+          <span class="dt">2026.11.18</span>
+          <span class="tag press">プレスリリース</span>
+          <span class="ti">ISO/IEC 27001 の認証範囲を全事業所に拡大しました</span>
+        </a></li>
+        <li data-c="vuln"><a href="#news">
+          <span class="dt">2026.11.10</span>
+          <span class="tag vuln">脆弱性情報</span>
+          <span class="ti">安誠セキュリティラボ技術レポート「生成AI連携アプリにおける認可不備の実態調査」を公開</span>
+        </a></li>
+        <li data-c="semi"><a href="#news">
+          <span class="dt">2026.10.30</span>
+          <span class="tag semi">セミナー</span>
+          <span class="ti">【共催】インシデント対応机上演習ワークショップ 2027年1月期の受付を開始しました</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="reveal" id="seminar">
+      <div class="sec-h row" style="margin-bottom:18px">
+        <div>
+          <span class="en">SEMINAR</span>
+          <h2>セミナー・イベント</h2>
+        </div>
+        <a class="more arrow" href="#seminar">一覧を見る</a>
+      </div>
+      <div class="smlist">
+        <article class="sm">
+          <div class="mt"><span class="st-b">受付中</span><span class="fm">オンライン</span><span class="fm">無料</span></div>
+          <h4>OTセキュリティ入門 ─ 工場を止めずに守るための第一歩</h4>
+          <p class="dd">開催日：2026年12月16日（水）14:00〜15:30</p>
+        </article>
+        <article class="sm">
+          <div class="mt"><span class="st-b">受付中</span><span class="fm">東京・大手町</span><span class="fm">定員30名</span></div>
+          <h4>インシデント対応机上演習ワークショップ（実機演習あり）</h4>
+          <p class="dd">開催日：2027年1月21日（木）13:00〜17:00</p>
+        </article>
+        <article class="sm">
+          <div class="mt"><span class="st-b full">満席</span><span class="fm">オンライン</span><span class="fm">無料</span></div>
+          <h4>経営層のためのサイバーリスク報告 ─ 取締役会で何を説明すべきか</h4>
+          <p class="dd">開催日：2026年12月9日（水）15:00〜16:00</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="download">
+  <div class="wrap">
+    <div class="sec-h row reveal">
+      <div>
+        <span class="en">DOWNLOAD</span>
+        <h2>お役立ち資料</h2>
+        <p>診断の進め方や社内説明にそのまま使える資料を無料で公開しています。</p>
+      </div>
+      <a class="more arrow" href="#download">資料一覧を見る</a>
+    </div>
+    <div class="dls">
+      <a class="dl reveal" href="#contact">
+        <div class="cv">脆弱性診断<br>はじめかた<br>ガイド</div>
+        <div class="mi">
+          <span class="fm">PDF / 全24ページ</span>
+          <h4>はじめての脆弱性診断ガイド ─ 対象範囲と費用感の決め方</h4>
+          <span class="d">2026.11.20 公開</span>
+        </div>
+      </a>
+      <a class="dl reveal" href="#contact">
+        <div class="cv">インシデント<br>対応<br>チェックリスト</div>
+        <div class="mi">
+          <span class="fm">PDF / 全12ページ</span>
+          <h4>インシデント発生から72時間の対応チェックリスト</h4>
+          <span class="d">2026.10.27 公開</span>
+        </div>
+      </a>
+      <a class="dl reveal" href="#contact">
+        <div class="cv">OT<br>セキュリティ<br>実態調査</div>
+        <div class="mi">
+          <span class="fm">PDF / 全38ページ</span>
+          <h4>国内製造業のOTセキュリティ実態調査レポート 2026</h4>
+          <span class="d">2026.09.08 公開</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="company">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="en">COMPANY</span>
+      <h2>会社情報</h2>
+    </div>
+    <div class="cmp">
+      <div class="reveal">
+        <p style="margin:0;font-size:14.5px">
+          特定ベンダーの製品販売に依存しない独立系のセキュリティ専業企業として、
+          お客様の環境に本当に必要な選択肢のみをご提案します。
+          売上に占める診断・コンサルティング比率は 68%、製品再販比率は 11% です。
+        </p>
+        <div class="certs">
+          <span>ISO/IEC 27001 認証取得</span>
+          <span>プライバシーマーク</span>
+          <span>情報処理安全確保支援士 18名</span>
+          <span>OSCP / GIAC 保有者 24名</span>
+          <span>JNSA 会員</span>
+        </div>
+        <p style="margin-top:22px"><a class="more arrow" href="#company">会社情報トップへ</a></p>
+      </div>
+      <div class="reveal">
+        <table class="pf">
+          <tbody>
+            <tr><th>商号</th><td>安誠セキュリティ株式会社（ANSEI SECURITY Inc.）</td></tr>
+            <tr><th>設立</th><td>2014年4月1日</td></tr>
+            <tr><th>代表者</th><td>代表取締役社長　安藤 誠一郎</td></tr>
+            <tr><th>資本金</th><td>8,000万円</td></tr>
+            <tr><th>従業員数</th><td>68名（うちセキュリティ技術者 47名／2026年10月1日現在）</td></tr>
+            <tr><th>本社</th><td>〒100-0004　東京都千代田区大手町0-0-0　安誠大手町ビル9F</td></tr>
+            <tr><th>拠点</th><td>大阪オフィス／ANSEI-SOC 横浜センター／ANSEI-SOC 福岡センター</td></tr>
+            <tr><th>事業内容</th><td>脆弱性診断、ペネトレーションテスト、レッドチーム演習、セキュリティ監視（SOC）、インシデント対応・フォレンジック、OT/IoTセキュリティ評価、ISMS構築支援、セキュリティ教育</td></tr>
+            <tr><th>主要取引先</th><td>製造／金融／通信／電力・ガス／公共インフラ／医療　各分野の事業者</td></tr>
+            <tr><th>加盟団体</th><td>特定非営利活動法人 日本ネットワークセキュリティ協会（JNSA）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="contact">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="en">CONTACT</span>
+      <h2>お問い合わせ</h2>
+      <p>「どこから手を付けるべきか分からない」という段階でのご相談を歓迎します。初回ヒアリング（60分）は無償で承り、その場で優先度の整理をご提案します。</p>
+    </div>
+    <div class="ct">
+      <div class="ct-info reveal">
+        <div class="box red">
+          <h4>セキュリティ事故の緊急相談</h4>
+          <p>24時間365日・予約不要。ご契約の有無を問いません。</p>
+          <div class="tel">0120-000-000</div>
+          <small>ANSEI-CERT インシデント対応センター</small>
+        </div>
+        <div class="box">
+          <h4>サービスに関するご相談</h4>
+          <p>平日 9:00〜18:00（土日祝・年末年始を除く）</p>
+          <div class="tel">03-0000-0000</div>
+          <small>営業部門　直通</small>
+        </div>
+        <div class="box">
+          <h4>資料請求・採用に関するお問い合わせ</h4>
+          <p>右のフォームの「ご相談内容」からお選びいただけます。お問い合わせから3営業日以内にご返信します。</p>
+        </div>
+      </div>
+
+      <form id="form" class="reveal" novalidate>
+        <div class="f2">
+          <div><label for="co">会社名<span class="rq">必須</span></label><input id="co" name="co" placeholder="株式会社○○"></div>
+          <div><label for="dp">部署名</label><input id="dp" name="dp" placeholder="情報システム部"></div>
+        </div>
+        <div class="f2">
+          <div><label for="nm">お名前<span class="rq">必須</span></label><input id="nm" name="nm" placeholder="山田 太郎"></div>
+          <div><label for="em">メールアドレス<span class="rq">必須</span></label><input id="em" name="em" type="email" placeholder="you@example.co.jp"></div>
+        </div>
+        <div class="f2">
+          <div><label for="tl">電話番号</label><input id="tl" name="tl" type="tel" placeholder="03-0000-0000"></div>
+          <div><label for="tp">ご相談内容<span class="rq">必須</span></label>
+            <select id="tp" name="tp">
+              <option value="">選択してください</option>
+              <option>脆弱性診断・ペネトレーションテスト</option>
+              <option>レッドチーム演習</option>
+              <option>セキュリティ監視（SOC）</option>
+              <option>インシデント対応（緊急以外）</option>
+              <option>OT / IoT セキュリティ</option>
+              <option>ISMS構築・規程整備</option>
+              <option>セキュリティ教育・訓練</option>
+              <option>資料請求</option>
+              <option>採用について</option>
+              <option>その他・まだ決まっていない</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="ms">ご相談の概要</label><textarea id="ms" name="ms" placeholder="対象システム、ご希望の時期、ご懸念点などをご記入ください。"></textarea></div>
+        <label class="cons"><input type="checkbox" id="ag"><span><a href="#company">個人情報の取扱い</a>に同意します。ご記入内容はご相談への対応のみに利用し、第三者へ提供しません。</span></label>
+        <div><button class="btn btn-blue btn-lg" type="submit" style="width:100%">送信する</button></div>
+        <p class="fnote" id="note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="mm" id="mailmag">
+  <div class="wrap">
+    <div>
+      <span class="en">MAIL MAGAZINE</span>
+      <h3>メールマガジンのご登録</h3>
+      <p>脆弱性情報、技術レポート、セミナー案内を月2回お届けします。登録は無料、配信解除はいつでも可能です。</p>
+    </div>
+    <a class="btn btn-lg" href="#contact">登録する</a>
+  </div>
+</section>
+
+<footer id="recruit">
+  <div class="wrap">
+    <div class="fmain">
+      <div class="fbrand">
+        <a class="logo" href="#top">
+          <span class="mark">安</span>
+          <span class="tx"><b>安誠セキュリティ</b><span>ANSEI SECURITY</span></span>
+        </a>
+        <address>
+          〒100-0004<br>
+          東京都千代田区大手町0-0-0<br>
+          安誠大手町ビル9F<br>
+          TEL 03-0000-0000（代表）
+        </address>
+        <div class="fsns">
+          <a href="#top" aria-label="X">X</a>
+          <a href="#top" aria-label="Facebook">f</a>
+          <a href="#top" aria-label="LinkedIn">in</a>
+          <a href="#top" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <div class="fcols">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="#service">脆弱性診断</a></li>
+            <li><a href="#service">ペネトレーションテスト</a></li>
+            <li><a href="#service">レッドチーム演習</a></li>
+            <li><a href="#service">セキュリティ監視（SOC）</a></li>
+            <li><a href="#service">インシデント対応</a></li>
+            <li><a href="#service">OT / IoT セキュリティ</a></li>
+            <li><a href="#service">教育・ISMS構築支援</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>導入事例・実績</h4>
+          <ul>
+            <li><a href="#case">導入事例一覧</a></li>
+            <li><a href="#case">業種別の支援実績</a></li>
+            <li><a href="#org">組織・研究機関</a></li>
+            <li><a href="#org">安誠セキュリティラボ</a></li>
+            <li><a href="#org">セキュリティアカデミー</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>情報発信</h4>
+          <ul>
+            <li><a href="#news">ニュース・お知らせ</a></li>
+            <li><a href="#news">脆弱性情報・注意喚起</a></li>
+            <li><a href="#seminar">セミナー・イベント</a></li>
+            <li><a href="#download">お役立ち資料</a></li>
+            <li><a href="#mailmag">メールマガジン</a></li>
+            <li><a href="#company">セキュリティ用語解説</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社情報・採用</h4>
+          <ul>
+            <li><a href="#company">会社概要</a></li>
+            <li><a href="#company">代表メッセージ</a></li>
+            <li><a href="#company">沿革</a></li>
+            <li><a href="#company">アクセス</a></li>
+            <li><a href="#recruit">新卒採用</a></li>
+            <li><a href="#recruit">キャリア採用</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmarks">
+      <span>ISO/IEC 27001<br>登録番号 IS 000000</span>
+      <span>プライバシーマーク<br>第 00000000 号</span>
+      <span>JNSA<br>日本ネットワークセキュリティ協会 会員</span>
+    </div>
+
+    <div class="flegal">
+      <a href="#company">免責事項</a>
+      <a href="#company">サイトのご利用条件</a>
+      <a href="#company">情報セキュリティ基本方針</a>
+      <a href="#company">個人情報保護方針</a>
+      <a href="#company">個人情報の取扱いについて</a>
+      <a href="#company">勧誘方針</a>
+      <a href="#company">脆弱性情報の取扱い方針</a>
+      <a href="#company">サイトマップ</a>
+    </div>
+
+    <div class="fcopy">
+      <span class="en">&copy; 2014 ANSEI SECURITY Inc. All rights reserved.</span>
+      <span>架空の企業を題材としたデザインデモです。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="rail">
+  <a class="r1" href="#emergency">緊急窓口</a>
+  <a class="r2" href="#contact">お問い合わせ</a>
+  <a class="r3" href="#download">資料請求</a>
+</div>
+
+<div class="mbar">
+  <a class="m1" href="#emergency">緊急窓口</a>
+  <a class="m2" href="#contact">お問い合わせ</a>
+</div>
+
+<a class="totop" id="totop" href="#top" aria-label="ページ先頭へ戻る"><i></i></a>
+
+<script>
+(function () {
+  'use strict';
+
+  // --- demo notice dismiss ---
+  var demo = document.getElementById('demo');
+  demo.querySelector('button').addEventListener('click', function () {
+    demo.remove();
+  });
+
+  // --- header shadow + back-to-top ---
+  var hdr = document.getElementById('hdr');
+  var totop = document.getElementById('totop');
+  function onScroll() {
+    var y = window.scrollY;
+    hdr.classList.toggle('shadow', y > 10);
+    totop.classList.toggle('on', y > 600);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // --- mobile nav ---
+  var burger = document.getElementById('burger');
+  var gnav = document.getElementById('gnav');
+  burger.addEventListener('click', function () {
+    var open = gnav.classList.toggle('open');
+    burger.classList.toggle('x', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  gnav.addEventListener('click', function (e) {
+    if (e.target.tagName !== 'A') return;
+    gnav.classList.remove('open');
+    burger.classList.remove('x');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'メニューを開く');
+    document.body.style.overflow = '';
+  });
+
+  // --- news tabs ---
+  var tabs = document.getElementById('tabs');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#nlist li'));
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (x) {
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', String(on));
+    });
+    var f = b.getAttribute('data-f');
+    rows.forEach(function (li) {
+      li.style.display = (f === 'all' || li.getAttribute('data-c') === f) ? '' : 'none';
+    });
+  });
+
+  // --- reveal on scroll ---
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var sibs = Array.prototype.slice.call(el.parentNode.children);
+        el.style.transitionDelay = Math.min(Math.max(sibs.indexOf(el), 0), 5) * 70 + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // --- contact form (demo only: nothing is sent anywhere) ---
+  var form = document.getElementById('form');
+  var note = document.getElementById('note');
+  function fail(msg, id) {
+    note.style.color = '#c8102e';
+    note.textContent = msg;
+    if (id) document.getElementById(id).focus();
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var req = [['co', '会社名'], ['nm', 'お名前'], ['em', 'メールアドレス'], ['tp', 'ご相談内容']];
+    for (var i = 0; i < req.length; i++) {
+      if (!document.getElementById(req[i][0]).value.trim()) {
+        return fail('「' + req[i][1] + '」をご入力ください。', req[i][0]);
+      }
+    }
+    var em = document.getElementById('em').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      return fail('メールアドレスの形式をご確認ください。', 'em');
+    }
+    if (!document.getElementById('ag').checked) {
+      return fail('個人情報の取扱いへの同意が必要です。', 'ag');
+    }
+    note.style.color = '#1d7a4c';
+    note.textContent = 'お問い合わせを受け付けました。3営業日以内にご返信します。（デモ表示のため、実際の送信は行われません）';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
